@@ -34,6 +34,7 @@ def export(destination):
     for asset in ('metrics.js', 'enhancements.js', 'stories.js'):
         version = hashlib.sha256((ROOT / 'dashboard' / asset).read_bytes()).hexdigest()[:12]
         html = html.replace('src="' + asset + '"', 'src="' + asset + '?v=' + version + '"')
+    html = html.replace('src="snapshot.js"', 'src="snapshot.js?v=' + hashlib.sha256(text.encode()).hexdigest()[:12] + '"')
     (destination / 'index.html').write_text(html)
     for asset in ('metrics.js', 'enhancements.js', 'stories.js'):
         shutil.copyfile(ROOT / 'dashboard' / asset, destination / asset)
