@@ -14,9 +14,24 @@ from pipeline.workbooks import daily_prices,weekly_observations
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def preserve_history(previous, archive, daily):
+    for label, old_rows, new_rows in (('daily',previous['daily'],daily),('weekly',previous['archive'],archive)):
+        incoming={r['date']:r for r in new_rows}
+        if any(r['date'] not in incoming for r in old_rows):
+            raise ValueError('Incoming '+label+' source omits saved history; last-good snapshot retained')
+        for old in old_rows:
+            new=incoming[old['date']]
+            if any(isinstance(v,(int,float)) and not isinstance(v,bool) and key not in ('row','cached_week','cached_yoy') and new.get(key) is None for key,v in old.items()):
+                raise ValueError('Incoming '+label+' source omits validated fields; last-good snapshot retained')
+
+
 def build(weekly_path,daily_path,extra_warnings=None,*,observations=None,supplemental_sources=None):
     archive=weekly_observations(weekly_path) if observations is None else observations
     daily=daily_prices(daily_path)
+    prior_path=PRIVATE/'state/dashboard-last-good.json'
+    if prior_path.exists():
+        prior=json.loads(prior_path.read_text())
+        preserve_history(prior, archive, daily)
     latest=archive[-1];year=latest['season']
     weekly=[r for r in archive if r['season']>=year-5]
     summary=summarize(weekly,daily)

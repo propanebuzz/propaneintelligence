@@ -132,3 +132,8 @@ Added Marketing Charts, the second navigation tab, with six 1600×1000 branded v
 ## User-supplied source refresh — December 11, 2026
 
 Imported the two supplied workbooks read-only: 235 daily observations through December 10 and 623 weekly observations through December 4. All saved daily and core weekly overlaps matched, including the approved November 6 correction. Sources and the pre-import snapshot are archived privately. No Drive or source workbook changes were made. Official demand/import/regional supplement gaps remain October 2/9 and November 20/27/December 4; no values were estimated. Marketing graphics use the new dated snapshot. The late-build Scenario Lab estimate is withheld when no eligible forward peak analogs exist, avoiding a false March-end value after November. All 55 Python tests, eleven-tab execution/interaction checks and six marketing graphic checks passed. Publication and live verification must be confirmed separately.
+
+
+## Drive history regression protection — December 12, 2026
+
+A network-enabled nightly run completed, but older Drive sources regressed the newer local-import history. Restored the validated December 11 baseline and merged only the new December 11 daily price after checking every overlapping price for conflicts. The dashboard retains 236 daily and 623 weekly observations, inventory through December 4. The replaced private snapshot and recovery outcome are archived privately. Build now rejects incoming sources that omit any saved date or previously validated numeric field, before replacing last-good state. Drive workbooks remain behind the locally supplied history; future automation must stop until sources are reconciled. The weekly calendar check returned no release due.
